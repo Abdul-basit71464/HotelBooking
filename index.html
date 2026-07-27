@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HotelBooking.com | Official Site | Hotels, Homes & Exclusive Stays</title>
-  <meta name="description" content="Search exclusive deals on hotels, luxury homes, apartments, resorts, and villas worldwide on HotelBooking.com. Book now and pay at property with 24/7 support.">
+  <title>HotelBooking.pk | Official Site | Hotels, Homes & Stays in Pakistan</title>
+  <meta name="description" content="Search exclusive deals on hotels, luxury resorts, apartments, guest houses, and havelis across Pakistan on HotelBooking.pk. Book now in PKR and pay at property.">
   
   <!-- Google Fonts: Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,30 +35,31 @@
               <circle cx="9" cy="8" r="1" fill="currentColor"/>
             </svg>
           </div>
-          <span class="logo-text">HotelBooking<span class="logo-dot">.com</span></span>
+          <span class="logo-text">HotelBooking<span class="logo-dot">.pk</span></span>
         </a>
 
+        <!-- Mobile Menu Hamburger Button -->
+        <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle navigation menu">
+          <i class="fa-solid fa-bars" id="mobileMenuIcon"></i>
+        </button>
+
         <!-- Top Right Utility Controls -->
-        <div class="header-utilities">
+        <div class="header-utilities" id="headerUtilities">
           <!-- Currency Picker -->
           <button class="utility-btn currency-btn" id="currencyBtn" title="Select Currency">
-            <span class="currency-symbol">£</span>
-            <span class="utility-label">GBP</span>
+            <span class="currency-symbol">Rs</span>
+            <span class="utility-label">PKR</span>
           </button>
 
-          <!-- Language Picker (UK Flag) -->
+          <!-- Language Picker (Pakistan Flag) -->
           <button class="utility-btn language-btn" id="languageBtn" title="Select Language">
-            <span class="flag-icon-uk">
-              <svg viewBox="0 0 60 30" width="22" height="15">
-                <clipPath id="s"><path d="M0,0 v30 h60 v-30 z"/></clipPath>
-                <clipPath id="t"><path d="M30,15 h30 v15 z M30,15 h-30 v-15 z M30,15 h-30 v15 z M30,15 h30 v-15 z"/></clipPath>
-                <g clip-path="url(#s)">
-                  <path d="M0,0 v30 h60 v-30 z" fill="#012169"/>
-                  <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/>
-                  <path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#t)" stroke="#C8102E" stroke-width="4"/>
-                  <path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/>
-                  <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/>
-                </g>
+            <span class="flag-icon-pk">
+              <svg viewBox="0 0 60 40" width="22" height="15" style="border-radius:2px; vertical-align:middle;">
+                <rect width="60" height="40" fill="#01411C"/>
+                <rect width="15" height="40" fill="#FFFFFF"/>
+                <circle cx="38" cy="20" r="10" fill="#FFFFFF"/>
+                <circle cx="41" cy="18" r="8.5" fill="#01411C"/>
+                <polygon points="41.5,13.5 42.5,16.5 45.5,16.5 43,18.5 44,21.5 41.5,19.5 39,21.5 40,18.5 37.5,16.5 40.5,16.5" fill="#FFFFFF"/>
               </svg>
             </span>
           </button>
@@ -120,8 +121,8 @@
   <section class="hero-section">
     <div class="hero-container">
       <div class="hero-content">
-        <h1 class="hero-heading">Find your next perfect stay.</h1>
-        <p class="hero-subheading">Search exclusive deals on hotels, homes, luxury suites, and much more...</p>
+        <h1 class="hero-heading">Find your next stay in Pakistan.</h1>
+        <p class="hero-subheading">Search exclusive deals on luxury hotels, mountain chalets, seaside suites, and resorts across Pakistan...</p>
       </div>
 
       <!-- Floating Pill Search Console -->
@@ -135,38 +136,52 @@
             </div>
             <div class="field-input-group">
               <label for="locationInput" class="field-label">Location</label>
-              <input type="text" id="locationInput" class="field-input" placeholder="Where are you going?" autocomplete="off" value="London, UK">
+              <input type="text" id="locationInput" class="field-input" placeholder="Where are you going?" autocomplete="off" value="Lahore, Pakistan">
             </div>
             
             <!-- Quick Suggestions Dropdown -->
             <div class="location-dropdown" id="locationDropdown">
-              <div class="dropdown-header">Popular Suggestions</div>
-              <div class="dropdown-item" data-value="London, United Kingdom">
+              <div class="dropdown-header">Popular Destinations in Pakistan</div>
+              <div class="dropdown-item" data-value="Lahore, Pakistan">
                 <i class="fa-solid fa-building-columns"></i>
                 <div>
-                  <strong>London</strong>
-                  <span>United Kingdom · 4,210 properties</span>
+                  <strong>Lahore</strong>
+                  <span>Punjab · 3,450 properties</span>
                 </div>
               </div>
-              <div class="dropdown-item" data-value="Manchester, United Kingdom">
+              <div class="dropdown-item" data-value="Karachi, Pakistan">
                 <i class="fa-solid fa-city"></i>
                 <div>
-                  <strong>Manchester</strong>
-                  <span>United Kingdom · 1,850 properties</span>
+                  <strong>Karachi</strong>
+                  <span>Sindh · 2,890 properties</span>
                 </div>
               </div>
-              <div class="dropdown-item" data-value="Edinburgh, Scotland">
-                <i class="fa-solid fa-castle"></i>
+              <div class="dropdown-item" data-value="Islamabad, Pakistan">
+                <i class="fa-solid fa-tree"></i>
                 <div>
-                  <strong>Edinburgh</strong>
-                  <span>Scotland, UK · 2,140 properties</span>
+                  <strong>Islamabad</strong>
+                  <span>Capital Territory · 2,120 properties</span>
                 </div>
               </div>
-              <div class="dropdown-item" data-value="Liverpool, United Kingdom">
-                <i class="fa-solid fa-anchor"></i>
+              <div class="dropdown-item" data-value="Hunza Valley, Pakistan">
+                <i class="fa-solid fa-mountain"></i>
                 <div>
-                  <strong>Liverpool</strong>
-                  <span>United Kingdom · 980 properties</span>
+                  <strong>Hunza Valley</strong>
+                  <span>Gilgit-Baltistan · 1,480 properties</span>
+                </div>
+              </div>
+              <div class="dropdown-item" data-value="Skardu, Pakistan">
+                <i class="fa-solid fa-water"></i>
+                <div>
+                  <strong>Skardu</strong>
+                  <span>Gilgit-Baltistan · 1,150 properties</span>
+                </div>
+              </div>
+              <div class="dropdown-item" data-value="Murree, Pakistan">
+                <i class="fa-solid fa-cloud-sun"></i>
+                <div>
+                  <strong>Murree & Nathia Gali</strong>
+                  <span>Punjab / KPK · 1,620 properties</span>
                 </div>
               </div>
             </div>
@@ -273,8 +288,8 @@
     <!-- ================= 3. VALUE PROPOSITION SECTION ================= -->
     <section class="value-prop-section">
       <div class="section-header">
-        <h2 class="section-title">Why HotelBooking.com?</h2>
-        <p class="section-subtitle">Experience seamless booking backed by global coverage, verified feedback, and 24/7 care.</p>
+        <h2 class="section-title">Why HotelBooking.pk?</h2>
+        <p class="section-subtitle">Experience seamless booking backed by nationwide coverage, verified traveler feedback, and 24/7 care.</p>
       </div>
 
       <div class="val-prop-grid">
@@ -289,8 +304,8 @@
             </svg>
           </div>
           <div class="val-card-body">
-            <h3 class="val-card-title">Book now, pay at property</h3>
-            <p class="val-card-desc">Lock in your ideal stay today with total flexibility and pay directly when you check in.</p>
+            <h3 class="val-card-title">Book now, pay at property in PKR</h3>
+            <p class="val-card-desc">Lock in your ideal stay today with total flexibility and pay directly in Pakistani Rupees upon check-in.</p>
           </div>
         </div>
 
@@ -302,8 +317,8 @@
             </svg>
           </div>
           <div class="val-card-body">
-            <h3 class="val-card-title">300M+ verified reviews</h3>
-            <p class="val-card-desc">Real ratings and honest feedback submitted by genuine travelers after their stay.</p>
+            <h3 class="val-card-title">5M+ verified Pakistani traveler reviews</h3>
+            <p class="val-card-desc">Real ratings and honest feedback submitted by genuine travelers after their stay in Pakistan.</p>
           </div>
         </div>
 
@@ -316,8 +331,8 @@
             </svg>
           </div>
           <div class="val-card-body">
-            <h3 class="val-card-title">2+ million properties</h3>
-            <p class="val-card-desc">From luxury 5-star city hotels to cozy countryside villas and coastal beach resorts.</p>
+            <h3 class="val-card-title">Top stays across Pakistan</h3>
+            <p class="val-card-desc">From 5-star city hotels in Lahore & Karachi to scenic mountain resorts in Hunza and Skardu.</p>
           </div>
         </div>
 
@@ -329,8 +344,8 @@
             </svg>
           </div>
           <div class="val-card-body">
-            <h3 class="val-card-title">Trusted 24/7 support</h3>
-            <p class="val-card-desc">Our dedicated multi-lingual customer care team is here to support you at any hour.</p>
+            <h3 class="val-card-title">Trusted 24/7 Urdu & English support</h3>
+            <p class="val-card-desc">Our dedicated customer care team is available 24/7 in both Urdu and English to assist your journey.</p>
           </div>
         </div>
 
@@ -340,16 +355,16 @@
     <!-- ================= 4. OFFERS & CATEGORIES ================= -->
     <section class="offers-categories-section">
       
-      <!-- Promotional Banner: Getaway Deals -->
+      <!-- Promotional Banner: Pakistan Getaway Deals -->
       <div class="getaway-banner">
         <div class="banner-content">
           <span class="banner-badge">Exclusive Offer</span>
-          <h2 class="banner-title">Getaway Deals</h2>
-          <p class="banner-text">Save 15% or more when you book and stay before October 1, 2026. Discover handpicked luxury hotels, coastal apartments, and holiday homes nationwide.</p>
+          <h2 class="banner-title">Pakistan Getaway Deals</h2>
+          <p class="banner-text">Save 15% or more when you book and stay in Hunza, Skardu, Islamabad, or Lahore before October 1, 2026. Discover handpicked luxury resorts and mountain chalets nationwide.</p>
           <a href="#getaway-deals" class="btn btn-banner-teal" id="bannerCtaBtn">Find Getaway Deals</a>
         </div>
         <div class="banner-image-container">
-          <img src="images/banner_getaway.png" alt="Getaway Deals Lifestyle" class="banner-img" loading="lazy">
+          <img src="images/banner_getaway_pk.png" alt="Pakistan Getaway Deals Lifestyle" class="banner-img" loading="lazy">
         </div>
       </div>
 
@@ -357,7 +372,7 @@
       <div class="categories-wrapper">
         <div class="section-header align-left">
           <h2 class="section-title">Browse by property type</h2>
-          <p class="section-subtitle">Find unique accommodations tailored to your travel preference.</p>
+          <p class="section-subtitle">Find unique accommodations tailored to your travel preference across Pakistan.</p>
         </div>
 
         <div class="categories-grid">
@@ -366,47 +381,47 @@
           <div class="category-card" data-category="Hotels">
             <div class="category-img-box">
               <img src="images/category_hotels.png" alt="Hotels Category" loading="lazy">
-              <span class="category-count">840,000+ Stays</span>
+              <span class="category-count">450,000+ Stays</span>
             </div>
             <div class="category-info">
-              <h3 class="category-name">Hotels</h3>
+              <h3 class="category-name">Hotels & Suites</h3>
               <p class="category-desc">Boutique & 5-Star City Stays</p>
             </div>
           </div>
 
-          <!-- Category 2: Apartments -->
-          <div class="category-card" data-category="Apartments">
-            <div class="category-img-box">
-              <img src="images/category_apartments.png" alt="Apartments Category" loading="lazy">
-              <span class="category-count">920,000+ Properties</span>
-            </div>
-            <div class="category-info">
-              <h3 class="category-name">Apartments</h3>
-              <p class="category-desc">Self-Catering Modern Flats</p>
-            </div>
-          </div>
-
-          <!-- Category 3: Resorts -->
+          <!-- Category 2: Resorts -->
           <div class="category-card" data-category="Resorts">
             <div class="category-img-box">
               <img src="images/category_resorts.png" alt="Resorts Category" loading="lazy">
               <span class="category-count">180,000+ Resorts</span>
             </div>
             <div class="category-info">
-              <h3 class="category-name">Resorts</h3>
-              <p class="category-desc">All-Inclusive Luxury & Spa</p>
+              <h3 class="category-name">Mountain Resorts & Lodges</h3>
+              <p class="category-desc">All-Inclusive Lake & Alpine Stays</p>
             </div>
           </div>
 
-          <!-- Category 4: Villas -->
+          <!-- Category 3: Apartments -->
+          <div class="category-card" data-category="Apartments">
+            <div class="category-img-box">
+              <img src="images/category_apartments.png" alt="Apartments Category" loading="lazy">
+              <span class="category-count">320,000+ Properties</span>
+            </div>
+            <div class="category-info">
+              <h3 class="category-name">Serviced Apartments</h3>
+              <p class="category-desc">Self-Catering Modern Flats</p>
+            </div>
+          </div>
+
+          <!-- Category 4: Villas / Havelis -->
           <div class="category-card" data-category="Villas">
             <div class="category-img-box">
               <img src="images/category_villas.png" alt="Villas Category" loading="lazy">
-              <span class="category-count">410,000+ Villas</span>
+              <span class="category-count">140,000+ Havelis</span>
             </div>
             <div class="category-info">
-              <h3 class="category-name">Villas</h3>
-              <p class="category-desc">Private Country & Beach Homes</p>
+              <h3 class="category-name">Villas & Heritage Havelis</h3>
+              <p class="category-desc">Private Country & Heritage Stays</p>
             </div>
           </div>
 
@@ -418,93 +433,85 @@
     <!-- ================= 5. TRENDING DESTINATIONS ================= -->
     <section class="trending-destinations-section">
       <div class="section-header align-left">
-        <h2 class="section-title">Trending Destinations</h2>
-        <p class="section-subtitle">Most popular choices for travelers from the United Kingdom</p>
+        <h2 class="section-title">Trending Destinations in Pakistan</h2>
+        <p class="section-subtitle">Most popular choices for domestic and international travelers exploring Pakistan</p>
       </div>
 
-      <!-- Asymmetrical 2-Row Masonry Grid -->
+      <!-- Asymmetrical 2-Row Grid -->
       <div class="destinations-grid">
         
-        <!-- London (Featured Large Card - Spans 2 Columns on Desktop) -->
-        <div class="dest-card dest-card-large" data-city="London">
-          <img src="images/dest_london.png" alt="London Destination" loading="lazy" class="dest-img">
+        <!-- Lahore (Featured Large Card) -->
+        <div class="dest-card dest-card-large" data-city="Lahore">
+          <img src="images/dest_lahore.png" alt="Lahore Destination" loading="lazy" class="dest-img">
           <div class="dest-gradient-overlay"></div>
           <div class="dest-card-content">
             <div class="dest-title-row">
-              <h3 class="dest-city-name">London</h3>
+              <h3 class="dest-city-name">Lahore</h3>
               <span class="dest-flag-badge">
-                <svg viewBox="0 0 60 30" width="20" height="13">
-                  <g clip-path="url(#s)">
-                    <path d="M0,0 v30 h60 v-30 z" fill="#012169"/>
-                    <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/>
-                    <path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#t)" stroke="#C8102E" stroke-width="4"/>
-                    <path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/>
-                    <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/>
-                  </g>
-                </svg>
+                <svg viewBox="0 0 60 40" width="20" height="13"><use href="#pk-flag-def"/></svg>
               </span>
             </div>
-            <p class="dest-property-count">4,210 accommodations available</p>
+            <p class="dest-property-count">3,450 accommodations available</p>
           </div>
         </div>
 
-        <!-- Manchester -->
-        <div class="dest-card" data-city="Manchester">
-          <img src="images/dest_manchester.png" alt="Manchester Destination" loading="lazy" class="dest-img">
+        <!-- Karachi -->
+        <div class="dest-card" data-city="Karachi">
+          <img src="images/dest_karachi.png" alt="Karachi Destination" loading="lazy" class="dest-img">
           <div class="dest-gradient-overlay"></div>
           <div class="dest-card-content">
             <div class="dest-title-row">
-              <h3 class="dest-city-name">Manchester</h3>
+              <h3 class="dest-city-name">Karachi</h3>
               <span class="dest-flag-badge">
-                <svg viewBox="0 0 60 30" width="18" height="12"><use href="#uk-flag-def"/></svg>
+                <svg viewBox="0 0 60 40" width="18" height="12"><use href="#pk-flag-def"/></svg>
               </span>
             </div>
-            <p class="dest-property-count">1,850 accommodations</p>
+            <p class="dest-property-count">2,890 accommodations</p>
           </div>
         </div>
 
-        <!-- Liverpool -->
-        <div class="dest-card" data-city="Liverpool">
-          <img src="images/dest_liverpool.png" alt="Liverpool Destination" loading="lazy" class="dest-img">
+        <!-- Islamabad -->
+        <div class="dest-card" data-city="Islamabad">
+          <img src="images/dest_islamabad.png" alt="Islamabad Destination" loading="lazy" class="dest-img">
           <div class="dest-gradient-overlay"></div>
           <div class="dest-card-content">
             <div class="dest-title-row">
-              <h3 class="dest-city-name">Liverpool</h3>
+              <h3 class="dest-city-name">Islamabad</h3>
               <span class="dest-flag-badge">
-                <svg viewBox="0 0 60 30" width="18" height="12"><use href="#uk-flag-def"/></svg>
+                <svg viewBox="0 0 60 40" width="18" height="12"><use href="#pk-flag-def"/></svg>
               </span>
             </div>
-            <p class="dest-property-count">980 accommodations</p>
+            <p class="dest-property-count">2,120 accommodations</p>
           </div>
         </div>
 
-        <!-- Birmingham -->
-        <div class="dest-card" data-city="Birmingham">
-          <img src="images/dest_birmingham.png" alt="Birmingham Destination" loading="lazy" class="dest-img">
+        <!-- Hunza Valley -->
+        <div class="dest-card" data-city="Hunza">
+          <img src="images/dest_hunza.png" alt="Hunza Destination" loading="lazy" class="dest-img">
           <div class="dest-gradient-overlay"></div>
           <div class="dest-card-content">
             <div class="dest-title-row">
-              <h3 class="dest-city-name">Birmingham</h3>
+              <h3 class="dest-city-name">Hunza Valley</h3>
               <span class="dest-flag-badge">
-                <svg viewBox="0 0 60 30" width="18" height="12"><use href="#uk-flag-def"/></svg>
+                <svg viewBox="0 0 60 40" width="18" height="12"><use href="#pk-flag-def"/></svg>
               </span>
             </div>
-            <p class="dest-property-count">1,120 accommodations</p>
+            <p class="dest-property-count">1,480 accommodations</p>
           </div>
         </div>
 
-        <!-- Glasgow -->
-        <div class="dest-card" data-city="Glasgow">
-          <img src="images/dest_glasgow.png" alt="Glasgow Destination" loading="lazy" class="dest-img">
+        <!-- Skardu -->
+        <div class="dest-card" data-city="Skardu">
+          <img src="images/dest_skardu.png" alt="Skardu Destination" loading="lazy" class="dest-img">
           <div class="dest-gradient-overlay"></div>
           <div class="dest-card-content">
             <div class="dest-title-row">
-              <h3 class="dest-city-name">Glasgow</h3>
+              <h3 class="dest-city-name">Skardu</h3>
               <span class="dest-flag-badge">
-                <svg viewBox="0 0 60 30" width="18" height="12"><use href="#uk-flag-def"/></svg>
+                <svg viewBox="0 0 60 40" width="18" height="12"><use href="#pk-flag-def"/></svg>
               </span>
             </div>
-            <p class="dest-property-count">1,340 accommodations</p>
+            <p class="dest-property-count">1,150 accommodations</p>
           </div>
         </div>
 
@@ -515,8 +522,8 @@
     <section class="homes-guests-love-section">
       <div class="section-header align-left flex-between">
         <div>
-          <h2 class="section-title">Homes guests love</h2>
-          <p class="section-subtitle">Top-rated unique homes, penthouses, and luxury apartments</p>
+          <h2 class="section-title">Featured Stays in Pakistan</h2>
+          <p class="section-subtitle">Top-rated boutique hotels, mountain resorts, and luxury suites</p>
         </div>
         <div class="carousel-nav-btns">
           <button class="carousel-arrow prev-btn" id="carouselPrevBtn" aria-label="Previous Properties">
@@ -535,15 +542,15 @@
           <!-- Property Card 1 -->
           <div class="property-card" data-id="1">
             <div class="prop-img-wrapper">
-              <img src="images/prop_soho.png" alt="The Grand Soho Penthouse" loading="lazy" class="prop-img">
+              <img src="images/prop_soho.png" alt="The Nishat Hotel Gulberg" loading="lazy" class="prop-img">
               <button class="fav-heart-btn" aria-label="Save to Favorites" title="Save to Favorites">
                 <i class="fa-regular fa-heart"></i>
               </button>
-              <span class="prop-type-tag">Boutique Penthouse</span>
+              <span class="prop-type-tag">Boutique Luxury Hotel</span>
             </div>
             <div class="prop-body">
-              <h3 class="prop-title">The Grand Soho Suite</h3>
-              <p class="prop-location"><i class="fa-solid fa-location-dot"></i> Soho, London</p>
+              <h3 class="prop-title">The Nishat Hotel & Suites</h3>
+              <p class="prop-location"><i class="fa-solid fa-location-dot"></i> Gulberg, Lahore</p>
               
               <div class="prop-rating-row">
                 <div class="rating-badge">9.7</div>
@@ -555,7 +562,7 @@
 
               <div class="prop-price-row">
                 <span class="price-label">Starting from</span>
-                <span class="price-amount">£185</span>
+                <span class="price-amount">Rs 35,000</span>
               </div>
             </div>
           </div>
@@ -563,27 +570,27 @@
           <!-- Property Card 2 -->
           <div class="property-card" data-id="2">
             <div class="prop-img-wrapper">
-              <img src="images/prop_kensington.png" alt="Kensington Heritage Residence" loading="lazy" class="prop-img">
+              <img src="images/prop_kensington.png" alt="Islamabad Serena Heritage Retreat" loading="lazy" class="prop-img">
               <button class="fav-heart-btn" aria-label="Save to Favorites" title="Save to Favorites">
                 <i class="fa-regular fa-heart"></i>
               </button>
-              <span class="prop-type-tag">Luxury Apartment</span>
+              <span class="prop-type-tag">Luxury Heritage Resort</span>
             </div>
             <div class="prop-body">
-              <h3 class="prop-title">Kensington Heritage Residence</h3>
-              <p class="prop-location"><i class="fa-solid fa-location-dot"></i> Kensington, London</p>
+              <h3 class="prop-title">Islamabad Serena Retreat</h3>
+              <p class="prop-location"><i class="fa-solid fa-location-dot"></i> F-6 / Margalla, Islamabad</p>
               
               <div class="prop-rating-row">
-                <div class="rating-badge">9.5</div>
+                <div class="rating-badge">9.8</div>
                 <div class="rating-text">
-                  <span class="rating-label">Exceptional</span>
-                  <span class="review-count">980 reviews</span>
+                  <span class="rating-label">Superb</span>
+                  <span class="review-count">1,840 reviews</span>
                 </div>
               </div>
 
               <div class="prop-price-row">
                 <span class="price-label">Starting from</span>
-                <span class="price-amount">£142</span>
+                <span class="price-amount">Rs 42,000</span>
               </div>
             </div>
           </div>
@@ -591,27 +598,27 @@
           <!-- Property Card 3 -->
           <div class="property-card" data-id="3">
             <div class="prop-img-wrapper">
-              <img src="images/category_villas.png" alt="Cotswolds Stone Cottage" loading="lazy" class="prop-img">
+              <img src="images/category_villas.png" alt="Luxus Hunza Attabad Lake Chalet" loading="lazy" class="prop-img">
               <button class="fav-heart-btn" aria-label="Save to Favorites" title="Save to Favorites">
                 <i class="fa-regular fa-heart"></i>
               </button>
-              <span class="prop-type-tag">Country Cottage</span>
+              <span class="prop-type-tag">Lakefront Chalet</span>
             </div>
             <div class="prop-body">
-              <h3 class="prop-title">Cotswolds Rose Manor Cottage</h3>
-              <p class="prop-location"><i class="fa-solid fa-location-dot"></i> Bourton-on-the-Water, Cotswolds</p>
+              <h3 class="prop-title">Luxus Hunza Lake Chalet</h3>
+              <p class="prop-location"><i class="fa-solid fa-location-dot"></i> Attabad Lake, Hunza Valley</p>
               
               <div class="prop-rating-row">
-                <div class="rating-badge">9.8</div>
+                <div class="rating-badge">9.9</div>
                 <div class="rating-text">
-                  <span class="rating-label">Superb</span>
-                  <span class="review-count">640 reviews</span>
+                  <span class="rating-label">Exceptional</span>
+                  <span class="review-count">960 reviews</span>
                 </div>
               </div>
 
               <div class="prop-price-row">
                 <span class="price-label">Starting from</span>
-                <span class="price-amount">£129</span>
+                <span class="price-amount">Rs 28,500</span>
               </div>
             </div>
           </div>
@@ -619,27 +626,27 @@
           <!-- Property Card 4 -->
           <div class="property-card" data-id="4">
             <div class="prop-img-wrapper">
-              <img src="images/category_apartments.png" alt="Edinburgh Castle View Flat" loading="lazy" class="prop-img">
+              <img src="images/category_apartments.png" alt="Skardu Shangrila Lake Resort" loading="lazy" class="prop-img">
               <button class="fav-heart-btn" aria-label="Save to Favorites" title="Save to Favorites">
                 <i class="fa-regular fa-heart"></i>
               </button>
-              <span class="prop-type-tag">City Apartment</span>
+              <span class="prop-type-tag">Mountain Lake Cottage</span>
             </div>
             <div class="prop-body">
-              <h3 class="prop-title">Edinburgh Royal Mile Flat</h3>
-              <p class="prop-location"><i class="fa-solid fa-location-dot"></i> Old Town, Edinburgh</p>
+              <h3 class="prop-title">Skardu Shangrila Resort</h3>
+              <p class="prop-location"><i class="fa-solid fa-location-dot"></i> Kachura Lake, Skardu</p>
               
               <div class="prop-rating-row">
-                <div class="rating-badge">9.4</div>
+                <div class="rating-badge">9.6</div>
                 <div class="rating-text">
-                  <span class="rating-label">Excellent</span>
-                  <span class="review-count">1,110 reviews</span>
+                  <span class="rating-label">Superb</span>
+                  <span class="review-count">1,120 reviews</span>
                 </div>
               </div>
 
               <div class="prop-price-row">
                 <span class="price-label">Starting from</span>
-                <span class="price-amount">£107</span>
+                <span class="price-amount">Rs 24,000</span>
               </div>
             </div>
           </div>
@@ -647,27 +654,27 @@
           <!-- Property Card 5 -->
           <div class="property-card" data-id="5">
             <div class="prop-img-wrapper">
-              <img src="images/category_resorts.png" alt="Cornwall Oceanfront Villa" loading="lazy" class="prop-img">
+              <img src="images/category_resorts.png" alt="Karachi Mövenpick Ocean Suite" loading="lazy" class="prop-img">
               <button class="fav-heart-btn" aria-label="Save to Favorites" title="Save to Favorites">
                 <i class="fa-regular fa-heart"></i>
               </button>
-              <span class="prop-type-tag">Coastal Villa</span>
+              <span class="prop-type-tag">Oceanfront Suite</span>
             </div>
             <div class="prop-body">
-              <h3 class="prop-title">Cornwall Oceanfront Retreat</h3>
-              <p class="prop-location"><i class="fa-solid fa-location-dot"></i> St Ives, Cornwall</p>
+              <h3 class="prop-title">Karachi Oceanfront Suite</h3>
+              <p class="prop-location"><i class="fa-solid fa-location-dot"></i> Clifton, Karachi</p>
               
               <div class="prop-rating-row">
-                <div class="rating-badge">9.9</div>
+                <div class="rating-badge">9.5</div>
                 <div class="rating-text">
                   <span class="rating-label">Exceptional</span>
-                  <span class="review-count">870 reviews</span>
+                  <span class="review-count">1,350 reviews</span>
                 </div>
               </div>
 
               <div class="prop-price-row">
                 <span class="price-label">Starting from</span>
-                <span class="price-amount">£215</span>
+                <span class="price-amount">Rs 38,000</span>
               </div>
             </div>
           </div>
@@ -684,8 +691,8 @@
             <i class="fa-solid fa-percent"></i>
           </div>
           <div class="cta-text-group">
-            <h2 class="cta-title">Travel more, spend less - Sign in, save money</h2>
-            <p class="cta-desc">Unlock instant discounts of 10% or more with a free HotelBooking.com account.</p>
+            <h2 class="cta-title">Travel across Pakistan, spend less - Sign in, save money</h2>
+            <p class="cta-desc">Unlock instant discounts of 10% or more on stays across Pakistan with a free HotelBooking.pk account.</p>
           </div>
         </div>
         <div class="cta-right">
@@ -697,14 +704,14 @@
 
   </main>
 
-  <!-- SVG Definition for UK Flag Reusability -->
+  <!-- SVG Definition for Pakistan Flag Reusability -->
   <svg style="display: none;">
-    <g id="uk-flag-def">
-      <path d="M0,0 v30 h60 v-30 z" fill="#012169"/>
-      <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/>
-      <path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#t)" stroke="#C8102E" stroke-width="4"/>
-      <path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/>
-      <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/>
+    <g id="pk-flag-def">
+      <rect width="60" height="40" fill="#01411C"/>
+      <rect width="15" height="40" fill="#FFFFFF"/>
+      <circle cx="38" cy="20" r="10" fill="#FFFFFF"/>
+      <circle cx="41" cy="18" r="8.5" fill="#01411C"/>
+      <polygon points="41.5,13.5 42.5,16.5 45.5,16.5 43,18.5 44,21.5 41.5,19.5 39,21.5 40,18.5 37.5,16.5 40.5,16.5" fill="#FFFFFF"/>
     </g>
   </svg>
 
@@ -717,14 +724,14 @@
         
         <!-- Column 1 -->
         <div class="footer-col">
-          <h4 class="footer-heading">Destinations</h4>
+          <h4 class="footer-heading">Top Destinations</h4>
           <ul class="footer-links">
-            <li><a href="#">Hotels in London</a></li>
-            <li><a href="#">Hotels in Manchester</a></li>
-            <li><a href="#">Hotels in Edinburgh</a></li>
-            <li><a href="#">Hotels in Liverpool</a></li>
-            <li><a href="#">Hotels in Birmingham</a></li>
-            <li><a href="#">Hotels in Glasgow</a></li>
+            <li><a href="#">Hotels in Lahore</a></li>
+            <li><a href="#">Hotels in Karachi</a></li>
+            <li><a href="#">Hotels in Islamabad</a></li>
+            <li><a href="#">Hotels in Hunza Valley</a></li>
+            <li><a href="#">Hotels in Skardu</a></li>
+            <li><a href="#">Hotels in Murree & Nathia Gali</a></li>
           </ul>
         </div>
 
@@ -732,24 +739,24 @@
         <div class="footer-col">
           <h4 class="footer-heading">Property Types</h4>
           <ul class="footer-links">
-            <li><a href="#">Luxury Hotels</a></li>
+            <li><a href="#">5-Star City Hotels</a></li>
+            <li><a href="#">Mountain & Lake Resorts</a></li>
             <li><a href="#">Serviced Apartments</a></li>
-            <li><a href="#">Holiday Homes</a></li>
-            <li><a href="#">Beach Resorts</a></li>
-            <li><a href="#">Boutique Villas</a></li>
-            <li><a href="#">Bed & Breakfasts</a></li>
+            <li><a href="#">Heritage Havelis</a></li>
+            <li><a href="#">Luxury Alpine Chalets</a></li>
+            <li><a href="#">Guest Houses</a></li>
           </ul>
         </div>
 
         <!-- Column 3 -->
         <div class="footer-col">
-          <h4 class="footer-heading">Discover</h4>
+          <h4 class="footer-heading">Discover Pakistan</h4>
           <ul class="footer-links">
-            <li><a href="#">Getaway Deals</a></li>
+            <li><a href="#">Northern Areas Deals</a></li>
             <li><a href="#">Seasonal Special Offers</a></li>
-            <li><a href="#">Travel Guides</a></li>
-            <li><a href="#">Flight Search</a></li>
-            <li><a href="#">Car Hire Nationwide</a></li>
+            <li><a href="#">Pakistan Travel Guides</a></li>
+            <li><a href="#">Domestic Flight Search</a></li>
+            <li><a href="#">Car Hire Pakistan</a></li>
             <li><a href="#">Airport Transfers</a></li>
           </ul>
         </div>
@@ -758,7 +765,7 @@
         <div class="footer-col">
           <h4 class="footer-heading">Company</h4>
           <ul class="footer-links">
-            <li><a href="#">About HotelBooking.com</a></li>
+            <li><a href="#">About HotelBooking.pk</a></li>
             <li><a href="#">Careers & Culture</a></li>
             <li><a href="#">Press & Media</a></li>
             <li><a href="#">Investor Relations</a></li>
@@ -771,7 +778,7 @@
         <div class="footer-col">
           <h4 class="footer-heading">Support & Privacy</h4>
           <ul class="footer-links">
-            <li><a href="#">Help Center 24/7</a></li>
+            <li><a href="#">Help Center 24/7 (Urdu & EN)</a></li>
             <li><a href="#">Safety Resource Center</a></li>
             <li><a href="#">Terms & Conditions</a></li>
             <li><a href="#">Privacy Statement</a></li>
@@ -787,11 +794,11 @@
       <!-- Bottom Bar -->
       <div class="footer-bottom">
         <div class="footer-brand">
-          <span class="footer-logo-text">HotelBooking.com</span>
-          <span class="footer-tagline">Part of Global Travel Group · Empowering worldwide stays</span>
+          <span class="footer-logo-text">HotelBooking.pk</span>
+          <span class="footer-tagline">Part of Pakistan Travel Network · Empowering nationwide stays</span>
         </div>
         <div class="footer-copyright">
-          <p>Copyright © 2026 HotelBooking.com. All rights reserved.</p>
+          <p>Copyright © 2026 HotelBooking.pk. All rights reserved.</p>
         </div>
       </div>
 
@@ -816,7 +823,7 @@
       <button class="modal-close-btn" id="closeSignInModal">&times;</button>
       <div class="auth-modal-header">
         <h2>Sign in or create an account</h2>
-        <p>Access your saved properties, instant discounts, and trip bookings.</p>
+        <p>Access your saved properties, instant PKR discounts, and trip bookings.</p>
       </div>
       <form class="auth-form" onsubmit="return false;">
         <div class="form-group">

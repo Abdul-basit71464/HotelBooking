@@ -201,6 +201,27 @@ img {
   color: var(--teal-primary);
 }
 
+/* Mobile Menu Hamburger Toggle */
+.mobile-menu-toggle {
+  display: none;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.mobile-menu-toggle:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #ffffff;
+}
+
 /* Utility Controls */
 .header-utilities {
   display: flex;
@@ -1401,26 +1422,396 @@ img {
 }
 
 /* Responsive Media Queries */
-@media (max-width: 1024px) {
-  .hero-heading { font-size: 2.2rem; }
-  .val-prop-grid, .categories-grid { grid-template-columns: repeat(2, 1fr); }
-  .destinations-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; }
-  .dest-card-large { grid-column: span 2; height: 260px; }
-  .dest-card { height: 200px; }
-  .footer-columns { grid-template-columns: repeat(3, 1fr); }
-  .banner-image-container { display: none; }
-  .banner-content { max-width: 100%; }
+@media (max-width: 1200px) {
+  .header-container, .hero-container, .main-body-container, .footer-container {
+    max-width: 100%;
+  }
+
+  .destinations-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .property-card {
+    flex: 0 0 260px;
+  }
 }
 
+/* --- 2. Tablets & iPads (768px - 1024px) --- */
+@media (max-width: 1024px) {
+  .hero-section {
+    padding: 3rem 1.5rem 4.5rem 1.5rem;
+  }
+
+  .hero-heading {
+    font-size: 2.2rem;
+  }
+
+  .search-console {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    padding: 0.75rem;
+  }
+
+  .search-divider {
+    display: none;
+  }
+
+  .search-field-btn {
+    grid-column: span 2;
+    padding-left: 0;
+  }
+
+  .btn-search-cta {
+    width: 100%;
+  }
+
+  .location-dropdown, .guests-popover {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: 100%;
+    z-index: 1000;
+  }
+
+  .val-prop-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+
+  .getaway-banner {
+    grid-template-columns: 1fr;
+    flex-direction: column;
+    padding: 2rem;
+    gap: 1.5rem;
+  }
+
+  .banner-content {
+    max-width: 100%;
+  }
+
+  .banner-image-container {
+    display: block;
+    width: 100%;
+    height: 220px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+
+  .banner-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .categories-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+
+  .destinations-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: auto;
+    gap: 1.25rem;
+  }
+
+  .dest-card-large {
+    grid-column: span 2;
+    height: 260px;
+  }
+
+  .dest-card {
+    height: 210px;
+  }
+
+  .property-card {
+    flex: 0 0 calc(50% - 0.75rem);
+  }
+
+  .cta-banner {
+    padding: 2rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+
+  .cta-right {
+    width: 100%;
+    display: flex;
+    gap: 1rem;
+  }
+
+  .cta-right .btn {
+    flex: 1;
+  }
+
+  .footer-columns {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+}
+
+/* --- 3. Mobile Devices (Up to 767px - iPhone, Android, Mobile Portrait) --- */
 @media (max-width: 768px) {
-  .header-top-row { flex-direction: column; gap: 1rem; align-items: flex-start; }
-  .header-utilities { width: 100%; justify-content: space-between; }
-  .search-console { flex-direction: column; gap: 0.5rem; border-radius: var(--radius-md); }
-  .search-divider { display: none; }
-  .val-prop-grid, .categories-grid, .footer-columns { grid-template-columns: 1fr; }
-  .destinations-grid { grid-template-columns: 1fr; }
-  .dest-card-large { grid-column: span 1; }
-  .cta-banner { flex-direction: column; text-align: center; }
-  .cta-left { flex-direction: column; }
-  .modal-body-property { grid-template-columns: 1fr; }
+  .site-header {
+    padding-top: 1rem;
+  }
+
+  .header-top-row {
+    position: relative;
+    padding-bottom: 1rem;
+  }
+
+  .mobile-menu-toggle {
+    display: flex;
+  }
+
+  .header-utilities {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    background: var(--navy-dark);
+    padding: 1.25rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-floating);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: var(--transition-smooth);
+    z-index: 1000;
+  }
+
+  .header-utilities.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .header-utilities .utility-btn,
+  .header-utilities .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero-section {
+    padding: 2.2rem 1rem 3.5rem 1rem;
+  }
+
+  .hero-heading {
+    font-size: 1.85rem;
+    line-height: 1.25;
+  }
+
+  .hero-subheading {
+    font-size: 0.95rem;
+  }
+
+  .search-console {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 0.6rem;
+    border-width: 3px;
+  }
+
+  .search-field {
+    padding: 0.75rem 0.85rem;
+    background: var(--bg-subtle);
+    border-radius: var(--radius-sm);
+  }
+
+  .search-field-btn {
+    grid-column: auto;
+    width: 100%;
+    padding-left: 0;
+  }
+
+  .btn-search-cta {
+    width: 100%;
+    padding: 0.85rem;
+    font-size: 1rem;
+  }
+
+  .search-toggles {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+    margin-top: 0.85rem;
+  }
+
+  .location-dropdown,
+  .guests-popover {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: 100%;
+    z-index: 1000;
+  }
+
+  .main-body-container {
+    padding: 0 1rem;
+  }
+
+  .val-prop-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .val-prop-card {
+    padding: 1.25rem;
+  }
+
+  .getaway-banner {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .banner-title {
+    font-size: 1.45rem;
+  }
+
+  .banner-image-container {
+    height: 170px;
+  }
+
+  .categories-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.85rem;
+  }
+
+  .category-img-box {
+    height: 125px;
+  }
+
+  .category-info {
+    padding: 0.85rem;
+  }
+
+  .category-name {
+    font-size: 1rem;
+  }
+
+  .destinations-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .dest-card-large, .dest-card {
+    grid-column: span 1;
+    height: 190px;
+  }
+
+  .dest-city-name {
+    font-size: 1.3rem;
+  }
+
+  .homes-guests-love-section {
+    margin-bottom: 3rem;
+  }
+
+  .section-header.flex-between {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .property-card {
+    flex: 0 0 85%;
+  }
+
+  .cta-banner {
+    padding: 1.75rem 1.25rem;
+    flex-direction: column;
+    text-align: center;
+    gap: 1.25rem;
+  }
+
+  .cta-left {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .cta-right {
+    flex-direction: column;
+    width: 100%;
+    gap: 0.75rem;
+  }
+
+  .cta-right .btn {
+    width: 100%;
+  }
+
+  .footer-columns {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 0.85rem;
+    text-align: center;
+  }
+
+  .modal-card {
+    max-width: 95vw;
+    border-radius: var(--radius-md);
+  }
+
+  .modal-md {
+    padding: 1.75rem 1.25rem;
+  }
+
+  .modal-body-property {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-prop-img {
+    height: 220px;
+    min-height: 220px;
+  }
+
+  .modal-prop-details {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .modal-prop-title {
+    font-size: 1.35rem;
+  }
+
+  .modal-prop-features {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- 4. Extra Small Devices (Up to 480px) --- */
+@media (max-width: 480px) {
+  .hero-heading {
+    font-size: 1.55rem;
+  }
+
+  .categories-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.65rem;
+  }
+
+  .property-card {
+    flex: 0 0 90%;
+  }
+
+  .footer-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .social-login-grid {
+    grid-template-columns: 1fr;
+  }
 }

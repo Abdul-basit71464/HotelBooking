@@ -3,6 +3,7 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  initMobileMenu();
   initNavTabs();
   initSearchConsole();
   initGuestPopover();
@@ -13,6 +14,33 @@ document.addEventListener('DOMContentLoaded', () => {
   initCategoryFilters();
   initDestinationCards();
 });
+
+/* ================= 0. MOBILE MENU TOGGLE ================= */
+function initMobileMenu() {
+  const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+  const headerUtilities = document.getElementById('headerUtilities');
+  const mobileMenuIcon = document.getElementById('mobileMenuIcon');
+
+  if (mobileMenuToggle && headerUtilities) {
+    mobileMenuToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      headerUtilities.classList.toggle('active');
+      const isOpen = headerUtilities.classList.contains('active');
+      if (mobileMenuIcon) {
+        mobileMenuIcon.className = isOpen ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!headerUtilities.contains(e.target) && !mobileMenuToggle.contains(e.target)) {
+        headerUtilities.classList.remove('active');
+        if (mobileMenuIcon) {
+          mobileMenuIcon.className = 'fa-solid fa-bars';
+        }
+      }
+    });
+  }
+}
 
 /* ================= 1. NAV TABS SWITCHING ================= */
 function initNavTabs() {
@@ -57,7 +85,7 @@ function initSearchConsole() {
   if (searchForm) {
     searchForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const loc = locationInput.value || 'London, UK';
+      const loc = locationInput.value || 'Lahore, Pakistan';
       const dates = datesValueDisplay.textContent;
       const guests = document.getElementById('guestsValueDisplay').textContent;
 
@@ -229,59 +257,59 @@ function initModals() {
   const propertyCards = document.querySelectorAll('.property-card');
   const propertyData = {
     "1": {
-      title: "The Grand Soho Penthouse",
-      location: "Soho, London, UK",
-      type: "Boutique Penthouse",
+      title: "The Nishat Hotel & Suites",
+      location: "Gulberg III, Lahore, Pakistan",
+      type: "Boutique Luxury Hotel",
       rating: "9.7",
       ratingText: "Exceptional (1,420 reviews)",
-      price: "£185",
+      price: "Rs 35,000",
       img: "images/prop_soho.png",
-      description: "Experience luxury living in the heart of Soho with panoramic city skyline views, private terrace, heated floors, and 24/7 concierge service.",
-      features: ["Free High-speed Wi-Fi", "Private Rooftop Terrace", "Air Conditioning", "Concierge Service", "Spa Bath & Sauna", "Fully Equipped Kitchen"]
+      description: "Experience world-class hospitality in the heart of Gulberg, Lahore with executive suites, fine dining, indoor pool, high-speed Wi-Fi, and 24/7 concierge.",
+      features: ["Free High-speed Wi-Fi", "MM Alam Road 2 min walk", "Air Conditioning & Heating", "Executive Lounge", "Indoor Pool & Gym", "Complimentary Breakfast"]
     },
     "2": {
-      title: "Kensington Heritage Residence",
-      location: "Kensington, London, UK",
-      type: "Luxury Apartment",
-      rating: "9.5",
-      ratingText: "Exceptional (980 reviews)",
-      price: "£142",
+      title: "Islamabad Serena Heritage Retreat",
+      location: "F-6 / Margalla Hills, Islamabad, Pakistan",
+      type: "Luxury Heritage Resort",
+      rating: "9.8",
+      ratingText: "Superb (1,840 reviews)",
+      price: "Rs 42,000",
       img: "images/prop_kensington.png",
-      description: "A grand Victorian townhouse conversion featuring soaring ceilings, original marble fireplaces, and private garden access near Hyde Park.",
-      features: ["Hyde Park 3 min walk", "Luxury En-suite Baths", "Superking Beds", "Nespresso Coffee Machine", "Smart TV & Sound System", "Pet Friendly"]
+      description: "A prestigious 5-star sanctuary at the foot of Margalla Hills featuring traditional Islamic architecture, lush gardens, spa, and fine dining.",
+      features: ["Margalla Hills Panorama", "Maisha Spa & Health Club", "Superking Beds", "Nespresso Coffee Machine", "Valet Parking & Security", "Airport Shuttle"]
     },
     "3": {
-      title: "Cotswolds Rose Manor Cottage",
-      location: "Bourton-on-the-Water, Cotswolds, UK",
-      type: "Country Cottage",
-      rating: "9.8",
-      ratingText: "Superb (640 reviews)",
-      price: "£129",
+      title: "Luxus Hunza Attabad Lake Chalet",
+      location: "Attabad Lake, Hunza Valley, Gilgit-Baltistan",
+      type: "Lakefront Alpine Chalet",
+      rating: "9.9",
+      ratingText: "Exceptional (960 reviews)",
+      price: "Rs 28,500",
       img: "images/category_villas.png",
-      description: "A idyllic 17th-century honeystone cottage surrounded by manicured rose gardens, cozy wood-burning hearth, and tranquil stream views.",
-      features: ["Wood Burning Stove", "Private English Garden", "Free On-site Parking", "Breakfast Basket Included", "Walking Trails Nearby", "Country Kitchen"]
+      description: "Stunning lakefront wooden chalets overlooking the turquoise waters of Attabad Lake with private balcony, campfire pit, and Karakoram mountain views.",
+      features: ["Attabad Lake Balcony", "Panoramic Glass Walls", "Free On-site Parking", "Local Organic Breakfast", "Jet Ski & Boating", "Heated Bedrooms"]
     },
     "4": {
-      title: "Edinburgh Royal Mile Flat",
-      location: "Old Town, Edinburgh, Scotland",
-      type: "City Apartment",
-      rating: "9.4",
-      ratingText: "Excellent (1,110 reviews)",
-      price: "£107",
+      title: "Skardu Shangrila Lake Resort",
+      location: "Kachura Lake, Skardu, Gilgit-Baltistan",
+      type: "Mountain Lake Cottage",
+      rating: "9.6",
+      ratingText: "Superb (1,120 reviews)",
+      price: "Rs 24,000",
       img: "images/category_apartments.png",
-      description: "Historic charm meets modern elegance right on the Royal Mile with direct views of Edinburgh Castle and cobblestone streets.",
-      features: ["Castle View", "Historic Royal Mile", "Modern Kitchenette", "Self Check-in Keypad", "Washer & Dryer", "Coffee Press"]
+      description: "Iconic pagoda-style resort cottages nestled beside Lower Kachura Lake with pine tree forest surroundings, boating deck, and trout dining.",
+      features: ["Kachura Lake Access", "Pine Forest Setting", "Traditional Restaurant", "24/7 Power Backup", "Airport Transfer", "Tour Guide Desk"]
     },
     "5": {
-      title: "Cornwall Oceanfront Retreat",
-      location: "St Ives, Cornwall, UK",
-      type: "Coastal Villa",
-      rating: "9.9",
-      ratingText: "Exceptional (870 reviews)",
-      price: "£215",
+      title: "Karachi Mövenpick Ocean Suite",
+      location: "Clifton / Sea View, Karachi, Pakistan",
+      type: "Oceanfront Executive Suite",
+      rating: "9.5",
+      ratingText: "Exceptional (1,350 reviews)",
+      price: "Rs 38,000",
       img: "images/category_resorts.png",
-      description: "Cliffside oceanfront villa featuring floor-to-ceiling windows, private infinity plunge pool, and direct pathway down to Porthmeor Beach.",
-      features: ["Direct Beach Access", "Private Infinity Pool", "Ocean Sunset Balcony", "EV Charger Station", "BBQ Grill", "Wine Cellar Fridge"]
+      description: "Modern oceanfront city hotel suite with views of the Arabian Sea, rooftop pool, international dining, and direct access to Karachi business district.",
+      features: ["Arabian Sea View", "Rooftop Swimming Pool", "Seaside Balcony", "EV Charger Station", "24/7 In-Room Dining", "Executive Lounge"]
     }
   };
 
@@ -370,7 +398,7 @@ function initDestinationCards() {
       const city = card.getAttribute('data-city');
       const locationInput = document.getElementById('locationInput');
       if (locationInput) {
-        locationInput.value = `${city}, United Kingdom`;
+        locationInput.value = `${city}, Pakistan`;
         showToast(`Selected destination: ${city}`);
         
         // Scroll to search console
